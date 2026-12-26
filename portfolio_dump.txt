@@ -1,0 +1,2153 @@
+﻿=== FILE STRUCTURE ===
+.oxlintrc.json
+.\CHANGELOG.md
+.\index.html
+.\package.json
+.\README.md
+.\TODO_OWNER.md
+.\vercel.json
+.\vite.config.js
+.\src\App.jsx
+.\src\main.jsx
+.\src\components\About.jsx
+.\src\components\BrandIcons.jsx
+.\src\components\Contact.jsx
+.\src\components\ContactCTA.jsx
+.\src\components\Footer.jsx
+.\src\components\FounderCard.jsx
+.\src\components\Hero.jsx
+.\src\components\Navbar.jsx
+.\src\components\ProjectCard.jsx
+.\src\components\Projects.jsx
+.\src\components\ServiceCard.jsx
+.\src\components\TrustStrip.jsx
+.\src\data\portfolioData.js
+.\src\pages\SitePages.jsx
+.\src\styles\global.css
+
+==================== .oxlintrc.json ====================
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+
+==================== .\CHANGELOG.md ====================
+# Changelog
+
+## 2026-11-04
+
+- Checkpointed the prior working tree before restructuring.
+- Reframed the site as a business website for MFK AI Solutions with a separate founder profile page.
+- Replaced dropdown navigation with Home, Services, Projects, and About links and a config-driven contact/booking CTA.
+- Replaced `/work` with `/projects`, removed case-study and nested About/service routes, and added `/founder`.
+- Added a Vercel SPA rewrite and updated the route sitemap.
+- Reordered Home sections and added configured service cards, project proof, supported differentiators, process, founder card, and CTA.
+- Added four configured services with outcomes, audience, deliverables, FAQ, technology, and optional prices.
+- Added one shared project card and separated four client-style projects from five experiments; filters come from populated project categories.
+- Moved skills, credentials, and contact links into the standalone founder profile; empty owner-provided sections stay hidden.
+- Connected contact options to shared config and kept the form validation and no-endpoint fallback.
+- Added route-specific title, description, canonical, Open Graph, Twitter, and JSON-LD updates; documented the SPA metadata limitation.
+- Updated owner placeholders and documented the BizBrain and CompetiTrack images that need replacement.
+- Added optimized WebP copies for displayed project, profile, and badge images without deleting their original public assets.
+- Added the supplied first-person founder biography while leaving experience and education empty.
+- Consolidated the founder link under Company in the footer and kept the configured contact destinations.
+- Kept BizBrain without a demo action until an owner-provided demo URL exists; balanced project cards in two-column rows.
+- Reduced the shared section spacing, suppressed the one-item facts strip, and changed the scrollbar thumb to neutral gray.
+- Added the owner-provided BSCS in-progress entry without adding an institution or dates.
+- Added the owner-provided BizBrain YouTube demo URL.
+- Added the owner-provided education term and recorded approval for project descriptions and public links.
+- Recorded owner approval for the current labeled project visuals.
+- Removed Founder page education, skills, and certificates sections at owner request.
+
+==================== .\index.html ====================
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MFK AI Solutions | AI Agents, RAG &amp; Software Development</title>
+    <meta name="description" content="MFK AI Solutions builds AI agents, retrieval-augmented generation systems, and custom software for practical business workflows." />
+    <meta name="keywords" content="AI Automation Agency, AI Agents, RAG Document Assistants, Custom Backends, Business Workflow Automation" />
+    <meta name="theme-color" content="#0B1220" />
+    <link rel="canonical" href="https://mfayazkhan.vercel.app/" />
+    <meta property="og:title" content="MFK AI Solutions | AI Agents, RAG &amp; Software Development" />
+    <meta property="og:description" content="MFK AI Solutions builds AI agents, retrieval-augmented generation systems, and custom software for practical business workflows." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mfayazkhan.vercel.app/" />
+    <meta property="og:image" content="https://mfayazkhan.vercel.app/og-image.png" />
+    <meta property="og:image:alt" content="MFK AI Solutions â€” AI automation and software" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MFK AI Solutions | AI Agents, RAG &amp; Software Development" />
+    <meta name="twitter:description" content="MFK AI Solutions builds AI agents, retrieval-augmented generation systems, and custom software for practical business workflows." />
+    <meta name="twitter:image" content="https://mfayazkhan.vercel.app/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+==================== .\package.json ====================
+{
+  "name": "my-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.28.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "oxlint": "^1.75.0",
+    "vite": "^8.2.0"
+  }
+}
+
+==================== .\README.md ====================
+# MFK AI Solutions
+
+Business website for MFK AI Solutions, an AI automation and software studio founded by Muhammad Fayaz Khan. Built with React, Vite, React Router, and custom CSS.
+
+## Routes
+
+- `/` â€” Home
+- `/services` â€” Services and process
+- `/projects` â€” Project portfolio
+- `/about` â€” Studio overview and project proof
+- `/founder` â€” Founder profile
+- `/contact` â€” Contact form and booking/contact options
+
+Unknown paths display a custom 404 page. `vercel.json` rewrites direct route requests to the SPA entry point.
+
+## Development
+
+Requirements: Node.js 20.19+ or 22.12+ and npm.
+
+```sh
+npm install
+npm run dev
+npm run lint
+npm run build
+npm run preview
+```
+
+The production build is written to `dist/`.
+
+## Configuration and owner content
+
+Project, service, brand, founder, skills, proof, and form-option data is maintained in `src/data/portfolioData.js`. JSDoc types document the shared project and service shapes. Displayed raster project/profile images use optimized WebP copies; original public assets are retained.
+
+Copy `.env.example` to `.env.local` and configure only public values:
+
+- `VITE_SITE_URL` â€” canonical website origin used for metadata and structured data.
+- `VITE_FORM_ENDPOINT` â€” optional Formspree endpoint. Until configured, the form explains that it is unavailable and directs visitors to email or WhatsApp.
+- `VITE_BOOKING_URL` â€” optional Cal.com/Calendly URL. Without it, calls to action are labeled â€œContact Usâ€ and lead to `/contact`.
+- `VITE_PLAUSIBLE_DOMAIN` â€” optional Plausible domain.
+
+Vite exposes `VITE_*` values to visitors. Never put private credentials in these variables.
+
+Missing owner-provided experience, education, project results, prices, and extra proof are represented in the config and hidden from the UI until supplied. See `TODO_OWNER.md` for the owner checklist and image replacements.
+
+## SEO limitation
+
+This is a client-rendered SPA. Route-specific titles, descriptions, canonical links, social metadata, and JSON-LD are updated after React loads, but crawlers that do not execute JavaScript may see only the Home metadata from `index.html`. Static prerendering is not configured.
+
+## Deployment
+
+Use the Vite preset on Vercel with `npm run build` and `dist`. Confirm `VITE_SITE_URL`, configure any optional form/booking/analytics integrations, and test refreshes on `/projects`, `/founder`, and other routes after deployment.
+
+==================== .\TODO_OWNER.md ====================
+# Owner content and launch checklist
+
+## Done
+- [x] Founder bio added (PROFILE.bio).
+- [x] CV download removed from the site.
+- [x] Education, skills, and certificates removed from the Founder page at owner request.
+
+## Content to supply
+- [ ] Experience entries (EXPERIENCE).
+- [ ] Project results (OWNER_INPUTS.projectResults), only measured outcomes.
+- [ ] Starting prices (service startingPrice), only if ready to publish.
+- [x] Permission to publish project descriptions and public links.
+- [x] Permission to publish the current project visuals.
+- [x] BizBrain demo URL added: https://youtu.be/3Hel8uL5V04.
+
+## Settings
+- [ ] VITE_SITE_URL = final public domain.
+- [ ] VITE_FORM_ENDPOINT, then send a test message to mfkaisolutions@gmail.com.
+- [ ] VITE_BOOKING_URL only if a Cal.com/Calendly link exists.
+- [ ] VITE_PLAUSIBLE_DOMAIN only if analytics is wanted.
+
+## Project screenshots
+- [x] Keep the current project screenshots published without mockup or preview labels.
+
+## Launch validation
+- [ ] Sitemap uses the final domain.
+- [ ] Test form, mobile nav, route refresh (/projects), social preview on the deployed site.
+
+==================== .\vercel.json ====================
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+
+==================== .\vite.config.js ====================
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+
+==================== .\src\App.jsx ====================
+import React, { useEffect, useMemo } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Contact from './components/Contact';
+import {
+  AboutStoryPage,
+  FounderPage,
+  HomePage,
+  NotFoundPage,
+  ServicesPage,
+  WorkPage
+} from './pages/SitePages';
+import { BRAND, PROFILE, SEO_PAGES, SITE_URL } from './data/portfolioData';
+
+function PageMetadata() {
+  const { pathname } = useLocation();
+
+  const metadata = useMemo(() => {
+    const pageKey = {
+      '/': 'home',
+      '/services': 'services',
+      '/projects': 'projects',
+      '/about': 'about',
+      '/contact': 'contact',
+      '/founder': 'founder'
+    }[pathname] || 'notFound';
+    return SEO_PAGES[pageKey];
+  }, [pathname]);
+
+  useEffect(() => {
+    document.title = metadata.title;
+    const setMeta = (selector, attribute, value, create) => {
+      let element = document.querySelector(selector);
+      if (!element && create) {
+        element = document.createElement('meta');
+        Object.entries(create).forEach(([key, item]) => { element.setAttribute(key, item); });
+        document.head.appendChild(element);
+      }
+      if (element) element.setAttribute(attribute, value);
+    };
+    const canonical = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }));
+    canonical.href = `${SITE_URL}${pathname}`;
+    setMeta('meta[name="description"]', 'content', metadata.description, { name: 'description' });
+    setMeta('meta[property="og:title"]', 'content', metadata.title, { property: 'og:title' });
+    setMeta('meta[property="og:description"]', 'content', metadata.description, { property: 'og:description' });
+    setMeta('meta[property="og:url"]', 'content', canonical.href, { property: 'og:url' });
+    setMeta('meta[property="og:image"]', 'content', `${SITE_URL}/og-image.png`, { property: 'og:image' });
+    setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image', { name: 'twitter:card' });
+    setMeta('meta[name="twitter:title"]', 'content', metadata.title, { name: 'twitter:title' });
+    setMeta('meta[name="twitter:description"]', 'content', metadata.description, { name: 'twitter:description' });
+    setMeta('meta[name="twitter:image"]', 'content', `${SITE_URL}/og-image.png`, { name: 'twitter:image' });
+
+    const structuredData = pathname === '/founder'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: PROFILE.name,
+          jobTitle: PROFILE.title,
+          image: `${SITE_URL}${PROFILE.photo}`,
+          url: `${SITE_URL}/founder`,
+          worksFor: { '@type': 'Organization', name: BRAND.name, url: SITE_URL },
+          sameAs: [PROFILE.linkedin, PROFILE.github]
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': ['Organization', 'ProfessionalService'],
+          name: BRAND.name,
+          url: SITE_URL,
+          email: BRAND.contactEmail,
+          logo: `${SITE_URL}/favicon.svg`,
+          image: `${SITE_URL}/og-image.png`,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Islamabad',
+            addressCountry: 'PK'
+          },
+          founder: {
+            '@type': 'Person',
+            name: PROFILE.name,
+            jobTitle: PROFILE.title,
+            url: `${SITE_URL}/founder`
+          },
+          sameAs: [BRAND.linkedin, BRAND.github]
+        };
+    let jsonLd = document.getElementById('page-json-ld');
+    if (!jsonLd) {
+      jsonLd = document.createElement('script');
+      jsonLd.id = 'page-json-ld';
+      jsonLd.type = 'application/ld+json';
+      document.head.appendChild(jsonLd);
+    }
+    jsonLd.textContent = JSON.stringify(structuredData);
+  }, [metadata, pathname]);
+
+  return null;
+}
+
+function Analytics() {
+  useEffect(() => {
+    const domain = import.meta.env.VITE_PLAUSIBLE_DOMAIN;
+    if (!domain || document.querySelector('script[data-plausible]')) return;
+    const script = document.createElement('script');
+    script.defer = true;
+    script.dataset.plausible = 'true';
+    script.dataset.domain = domain;
+    script.src = 'https://plausible.io/js/script.js';
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, []);
+  return null;
+}
+
+function SiteLayout() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      window.setTimeout(() => {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [location.pathname, location.hash]);
+
+  return (
+    <div className="site-layout">
+      <PageMetadata />
+      <Analytics />
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/projects" element={<WorkPage />} />
+        <Route path="/about" element={<AboutStoryPage />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/founder" element={<FounderPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      <Footer />
+    </div>
+  );
+}
+
+export default function App() {
+  return <BrowserRouter><SiteLayout /></BrowserRouter>;
+}
+
+==================== .\src\main.jsx ====================
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './styles/global.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);
+
+==================== .\src\components\About.jsx ====================
+import React from 'react';
+import { Check, MapPin } from 'lucide-react';
+import { BRAND, getHomeProofItems, HOME_COPY, OWNER_INPUTS, PROFILE } from '../data/portfolioData';
+import ContactCTA from './ContactCTA';
+import FounderCard from './FounderCard';
+
+export default function About() {
+  const projectProof = getHomeProofItems();
+  const proofItems = [...projectProof, ...OWNER_INPUTS.additionalProof].filter((item) => item.title && item.projects?.length);
+
+  return (
+    <main className="container site-page">
+      <header className="section-header">
+        <span className="section-tag">ABOUT</span>
+        <h1>{PROFILE.title}</h1>
+      </header>
+
+      <section className="about-story">
+        <div>
+          <span className="section-tag">THE STUDIO</span>
+          <p>{HOME_COPY.aboutPitch}</p>
+          {BRAND.aboutStory.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <ul className="about-highlights">
+            <li><Check size={17} />Production-Ready Code</li>
+            <li><Check size={17} />End-to-End Automation</li>
+          </ul>
+          <p className="about-location"><MapPin size={17} />{BRAND.location} Â· {BRAND.timezone}</p>
+        </div>
+        <div className="about-founder">
+          <FounderCard />
+        </div>
+      </section>
+
+      {proofItems.length > 0 && (
+        <section className="about-proof">
+          <div className="section-header">
+            <span className="section-tag">PROJECT PROOF</span>
+            <h2>Work represented in the portfolio</h2>
+          </div>
+          <div className="proof-grid">
+            {proofItems.map((item) => (
+              <article className="proof-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.projects.map((project) => project.title).join(' Â· ')}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="about-final-cta">
+        <div>
+          <span className="section-tag">NEXT STEP</span>
+          <h2>{HOME_COPY.finalTitle}</h2>
+          <p>{HOME_COPY.finalDescription}</p>
+        </div>
+        <ContactCTA location="about-final" />
+      </section>
+
+      <style>{`
+        .site-page { padding-top: var(--section-space); padding-bottom: var(--section-space); }
+        .about-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr); gap: 2rem; align-items: start; }
+        .about-story > div:first-child p { margin-bottom: 0.9rem; color: #D1DCEB; font-size: 0.96rem; }
+        .about-highlights { display: grid; gap: .55rem; margin: 1.1rem 0; padding: 0; list-style: none; }
+        .about-highlights li { display: flex; align-items: center; gap: .55rem; color: #D1DCEB; font-size: .88rem; }
+        .about-highlights svg { flex: 0 0 auto; color: var(--accent-cyan); }
+        .about-location { display: flex; align-items: center; gap: .45rem; color: #D1DCEB; font-size: .82rem !important; }
+        .about-location svg { flex: 0 0 auto; color: var(--accent-cyan); }
+        .about-proof { margin-top: var(--section-space); }
+        .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .9rem; }
+        .proof-card { padding: 1.1rem; border: 1px solid var(--border-subtle); border-radius: 12px; background: rgba(13,23,39,.55); }
+        .proof-card h3 { margin-bottom: .5rem; color: #67E8F9; font: 600 .72rem var(--font-mono); text-transform: uppercase; }
+        .proof-card p { color: #D1DCEB; font-size: .82rem; }
+        .about-final-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: var(--section-space); padding: clamp(1.25rem,4vw,2rem); border: 1px solid rgba(0,240,255,.22); border-radius: 16px; background: linear-gradient(120deg,rgba(0,240,255,.08),rgba(59,130,246,.08)); }
+        .about-final-cta h2 { margin: .4rem 0; font-size: clamp(1.3rem,3vw,1.9rem); }
+        .about-final-cta p { font-size: .88rem; }
+        @media (max-width: 760px) { .about-story { grid-template-columns: 1fr; } .about-final-cta { align-items: flex-start; flex-direction: column; } .about-final-cta .btn { width: 100%; } }
+      `}</style>
+    </main>
+  );
+}
+
+==================== .\src\components\BrandIcons.jsx ====================
+import React from 'react';
+
+export const GithubIcon = ({ size = 20, color = "currentColor", style = {} }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    style={{ display: 'inline-block', verticalAlign: 'middle', ...style }}
+  >
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
+);
+
+export const LinkedinIcon = ({ size = 20, color = "currentColor", style = {} }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    style={{ display: 'inline-block', verticalAlign: 'middle', ...style }}
+  >
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+==================== .\src\components\Contact.jsx ====================
+import React, { useEffect, useState } from 'react';
+import { AlertCircle, Check, Copy, ExternalLink, Mail, MessageCircle, Send } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { BOOKING_URL, BRAND, CONTACT_OPTIONS, FORM_ENDPOINT, PROFILE } from '../data/portfolioData';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
+
+export default function Contact() {
+  const [searchParams] = useSearchParams();
+  const initialSubject = searchParams.get('subject') || '';
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    projectType: '',
+    budget: '',
+    timeline: '',
+    message: initialSubject ? `Subject: ${initialSubject}\n\n` : '',
+    website: ''
+  });
+  const [status, setStatus] = useState({ state: 'idle', message: '' });
+  const [copyStatus, setCopyStatus] = useState('');
+
+  useEffect(() => {
+    const subject = searchParams.get('subject');
+    if (subject) setFormData((current) => ({ ...current, message: `Subject: ${subject}\n\n${current.message.replace(/^Subject: .*?\n\n/, '')}` }));
+  }, [searchParams]);
+
+  const updateField = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopyStatus('Copied');
+    } catch {
+      setCopyStatus('Copy unavailable â€” select the email address to copy it.');
+    }
+    window.setTimeout(() => setCopyStatus(''), 2500);
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (formData.website) {
+      setStatus({ state: 'success', message: 'Thanks, your message was sent.' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      setStatus({ state: 'error', message: 'Enter a valid email address.' });
+      return;
+    }
+    if (!formData.message.trim()) {
+      setStatus({ state: 'error', message: 'Please add a few details about your project.' });
+      return;
+    }
+    if (!FORM_ENDPOINT) {
+      setStatus({ state: 'error', message: 'The contact form is not configured yet. Please use email or WhatsApp below.' });
+      return;
+    }
+
+    setStatus({ state: 'submitting', message: '' });
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          projectType: formData.projectType,
+          budget: formData.budget,
+          timeline: formData.timeline,
+          message: formData.message,
+          _replyto: formData.email,
+          _subject: `MFK AI Solutions inquiry: ${formData.projectType}`
+        })
+      });
+      if (!response.ok) throw new Error('The form service rejected the submission.');
+      setStatus({ state: 'success', message: 'Thanks, your message was sent.' });
+      window.plausible?.('Form Submit', { props: { form: 'contact' } });
+      setFormData({ name: '', email: '', projectType: '', budget: '', timeline: '', message: '', website: '' });
+    } catch {
+      setStatus({ state: 'error', message: 'Your message could not be sent. Please contact me by email or WhatsApp.' });
+    }
+  };
+
+  return (
+    <main className="container site-page">
+      <header className="section-header">
+        <span className="section-tag">CONTACT</span>
+        <h1>Let&apos;s Automate Your Business.</h1>
+        <p>Open for freelance projects and consulting. Ready to save time and scale? Send me a message.</p>
+      </header>
+
+      <section id="book" className="booking-section">
+        <div>
+          <span className="section-tag">{BOOKING_URL ? 'BOOK A CALL' : 'GET IN TOUCH'}</span>
+          <h2>Start with a conversation</h2>
+          <p>Share the process you want to improve and I can discuss a suitable next step.</p>
+        </div>
+        {BOOKING_URL ? (
+          <iframe
+            className="booking-embed"
+            src={BOOKING_URL}
+            title="Schedule a call with MFK AI Solutions"
+            loading="lazy"
+            allow="payment"
+          />
+        ) : (
+          <a
+            className="booking-fallback"
+            href={BRAND.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => window.plausible?.('WhatsApp Click', { props: { location: 'booking-fallback' } })}
+          >
+            <MessageCircle size={22} />
+            <span><strong>Message me on WhatsApp to schedule</strong><small>WhatsApp â€” MFK AI Solutions</small></span>
+            <ExternalLink size={17} />
+          </a>
+        )}
+      </section>
+
+      <div className="contact-page-grid">
+        <section className="contact-channels">
+          <div className="contact-panel glass-card">
+            <h2>Direct channels</h2>
+            <p className="response-promise">The best way to reach me is by email or WhatsApp.</p>
+            <div className="contact-email-row">
+              <a href={`mailto:${PROFILE.email}`}><Mail size={18} /> {PROFILE.email}</a>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={handleCopyEmail} aria-label="Copy contact email">
+                {copyStatus === 'Copied' ? <Check size={16} /> : <Copy size={16} />}
+                {copyStatus || 'Copy'}
+              </button>
+            </div>
+            {copyStatus && <p className="copy-status" role="status">{copyStatus}</p>}
+            <a className="channel-link" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon size={18} /> LinkedIn</a>
+            <a className="channel-link" href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => window.plausible?.('WhatsApp Click', { props: { location: 'contact' } })}><MessageCircle size={18} /> WhatsApp â€” MFK AI Solutions</a>
+            <a className="channel-link" href={PROFILE.github} target="_blank" rel="noopener noreferrer"><GithubIcon size={18} /> GitHub</a>
+          </div>
+        </section>
+
+        <section className="contact-form-panel glass-card">
+          <h2>Send a project message</h2>
+          <p className="response-promise">Share a few details so I can understand what you need.</p>
+          {status.state === 'success' ? (
+            <div className="form-feedback form-success" role="status">
+              <Check size={22} />
+              <div><strong>Message received</strong><p>{status.message}</p></div>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setStatus({ state: 'idle', message: '' })}>Send another</button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="contact-form">
+              {status.state === 'error' && (
+                <div className="form-feedback form-error" role="alert">
+                  <AlertCircle size={19} />
+                  <span>{status.message} <a href={`mailto:${PROFILE.email}`}>Email me</a> or <a href={BRAND.whatsappUrl}>message on WhatsApp</a>.</span>
+                </div>
+              )}
+              <div className="honeypot-field" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" tabIndex="-1" autoComplete="off" value={formData.website} onChange={updateField} />
+              </div>
+              <div className="form-two-col">
+                <label>Your name<input name="name" value={formData.name} onChange={updateField} autoComplete="name" required maxLength={120} placeholder="Your name" /></label>
+                <label>Your email<input name="email" type="email" value={formData.email} onChange={updateField} autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
+                <label>Project type<select name="projectType" value={formData.projectType} onChange={updateField} required><option value="" disabled>Select...</option>{CONTACT_OPTIONS.projectTypes.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
+                <label>Budget range<select name="budget" value={formData.budget} onChange={updateField} required><option value="" disabled>Select...</option>{CONTACT_OPTIONS.budgets.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
+                <label>Timeline<select name="timeline" value={formData.timeline} onChange={updateField} required><option value="" disabled>Select...</option>{CONTACT_OPTIONS.timelines.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
+              </div>
+              <label>Project details<textarea name="message" rows={5} value={formData.message} onChange={updateField} required maxLength={5000} placeholder="What are you hoping to automate or improve?" /></label>
+              <button type="submit" className="btn btn-primary" disabled={status.state === 'submitting'}>
+                <Send size={17} /> {status.state === 'submitting' ? 'Sendingâ€¦' : 'Send message'}
+              </button>
+              <small className="form-privacy">Please avoid including sensitive personal or confidential information.</small>
+            </form>
+          )}
+        </section>
+      </div>
+
+      <style>{`
+        .site-page { min-height: 60vh; padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
+        #book { scroll-margin-top: 98px; }
+        .booking-section, .contact-panel, .contact-form-panel { padding: clamp(1.1rem, 3vw, 1.8rem); border: 1px solid var(--border-subtle); border-radius: 14px; background: rgba(13, 23, 39, 0.72); }
+        .booking-section { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .booking-section h2, .contact-panel h2, .contact-form-panel h2 { margin: 0.4rem 0 0.65rem; font-size: 1.35rem; }
+        .booking-section p { font-size: 0.88rem; }
+        .booking-embed { width: 100%; min-height: 540px; border: 0; border-radius: 8px; background: rgba(8, 12, 20, 0.6); }
+        .booking-fallback { display: flex; align-items: center; gap: 0.8rem; padding: 1.1rem; border: 1px solid rgba(16, 185, 129, 0.26); border-radius: 10px; background: rgba(16, 185, 129, 0.07); color: #D8E3F0; text-decoration: none; }
+        .booking-fallback > svg:first-child { color: #34D399; flex: 0 0 auto; }
+        .booking-fallback > svg:last-child { margin-left: auto; flex: 0 0 auto; }
+        .booking-fallback span { display: grid; gap: 0.25rem; }
+        .booking-fallback small { color: var(--text-muted); font-size: 0.76rem; }
+        .contact-page-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
+        .contact-panel, .contact-form-panel { min-width: 0; }
+        .response-promise { margin-bottom: 1rem; color: #C0CFDF; font-size: 0.8rem; }
+        .contact-email-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border-subtle); }
+        .contact-email-row a, .channel-link { display: inline-flex; align-items: center; gap: 0.55rem; min-width: 0; color: #C8D6E6; font-size: 0.82rem; text-decoration: none; overflow-wrap: anywhere; }
+        .contact-email-row a:hover, .channel-link:hover { color: var(--accent-cyan); }
+        .contact-email-row a svg, .channel-link svg { flex: 0 0 auto; }
+        .channel-link { display: flex; margin-top: 0.85rem; }
+        .copy-status { margin-top: 0.4rem; color: #6EE7B7; font-size: 0.72rem; }
+        .contact-form { display: grid; gap: 0.9rem; }
+        .form-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+        .contact-form label { display: grid; gap: 0.35rem; color: #CFD9E7; font-size: 0.78rem; }
+        .contact-form input, .contact-form select, .contact-form textarea {
+          width: 100%; min-width: 0; padding: 0.72rem 0.8rem; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 8px;
+          background: rgba(8, 12, 20, 0.8); color: var(--text-main); font: 0.87rem var(--font-body);
+        }
+        .contact-form select { color-scheme: dark; }
+        .contact-form textarea { resize: vertical; }
+        .contact-form input:focus-visible, .contact-form select:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+        .honeypot-field { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+        .form-feedback { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.8rem; border-radius: 8px; font-size: 0.82rem; }
+        .form-feedback svg { flex: 0 0 auto; }
+        .form-feedback a { color: inherit; text-decoration: underline; }
+        .form-success { flex-wrap: wrap; border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.09); color: #A7F3D0; }
+        .form-success p { margin-top: 0.25rem; color: #A7F3D0; }
+        .form-success button { margin-left: auto; }
+        .form-error { border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(239, 68, 68, 0.08); color: #FECACA; }
+        .form-privacy { color: #A7B6CB; font-size: 0.72rem; }
+        @media (max-width: 760px) {
+          .booking-section, .contact-page-grid { grid-template-columns: minmax(0, 1fr); }
+          .booking-embed { min-height: 460px; }
+        }
+        @media (max-width: 480px) { .form-two-col { grid-template-columns: minmax(0, 1fr); } }
+      `}</style>
+    </main>
+  );
+}
+
+==================== .\src\components\ContactCTA.jsx ====================
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { BOOKING_URL } from '../data/portfolioData';
+
+export default function ContactCTA({ className = 'btn btn-primary', location = 'site', icon = null, style, label: customLabel }) {
+  const label = customLabel || (BOOKING_URL ? 'Book a Call' : 'Contact Us');
+  const action = BOOKING_URL ? 'book-call' : 'message';
+  const content = <>{label}{icon}</>;
+  const onClick = () => window.plausible?.('CTA Click', { props: { location, action } });
+
+  if (BOOKING_URL) {
+    return <Link className={className} to="/contact#book" onClick={onClick} style={style}>{content}</Link>;
+  }
+
+  return (
+    <Link className={className} to="/contact" onClick={onClick} style={style}>
+      {content}
+    </Link>
+  );
+}
+
+==================== .\src\components\Footer.jsx ====================
+import React from 'react';
+import { Mail, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BRAND } from '../data/portfolioData';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-column">
+            <h2>Company</h2>
+            <Link to="/">Home</Link>
+            <Link to="/services">Services</Link>
+            <Link to="/projects">Projects</Link>
+            <Link to="/about">About</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/founder">Meet the Founder</Link>
+          </div>
+          <div className="footer-column">
+            <h2>Connect</h2>
+            <a href={`mailto:${BRAND.contactEmail}`}><Mail size={15} />{BRAND.contactEmail}</a>
+            <a href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={BRAND.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon size={15} />LinkedIn</a>
+            <a href={BRAND.github} target="_blank" rel="noopener noreferrer"><GithubIcon size={15} />GitHub</a>
+          </div>
+          <div className="footer-location">
+            <MapPin size={16} />
+            <span>{BRAND.location}<br />{BRAND.timezone}</span>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>Â© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</span>
+        </div>
+      </div>
+      <style>{`
+        .site-footer { margin-top: auto; padding: 2.8rem 0 1.2rem; border-top: 1px solid var(--border-subtle); background: rgba(5, 7, 12, 0.95); }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-bottom: 2rem; }
+        .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+        .footer-column h2 { margin-bottom: 0.2rem; color: var(--accent-cyan); font: 600 0.75rem var(--font-mono); text-transform: uppercase; }
+        .footer-column a { display: inline-flex; align-items: center; gap: 0.45rem; color: #D1DCEB; font-size: 0.8rem; text-decoration: none; overflow-wrap: anywhere; }
+        .footer-column a:hover { color: #A5F3FC; }
+        .footer-location { display: flex; align-items: flex-start; gap: 0.5rem; color: #D1DCEB; font-size: 0.8rem; line-height: 1.7; }
+        .footer-location svg { flex: 0 0 auto; margin-top: 0.2rem; color: var(--accent-cyan); }
+        .footer-bottom { padding-top: 1rem; border-top: 1px solid var(--border-subtle); color: #A5B2C5; font: 0.7rem var(--font-mono); }
+        @media (max-width: 700px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; } }
+        @media (max-width: 420px) { .footer-grid { grid-template-columns: 1fr; } }
+      `}</style>
+    </footer>
+  );
+}
+
+==================== .\src\components\FounderCard.jsx ====================
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { HOME_COPY, PROFILE } from '../data/portfolioData';
+
+export default function FounderCard() {
+  return (
+    <article className="founder-card glass-card">
+      <img src={PROFILE.photo} alt={PROFILE.name} width="1024" height="1024" loading="lazy" />
+      <div>
+        <span className="section-tag">{HOME_COPY.founderTitle}</span>
+        <h2>{PROFILE.name}</h2>
+        <p>{HOME_COPY.founderDescription}</p>
+        <Link className="btn btn-secondary" to="/founder">View Founder Profile <ArrowRight size={16} /></Link>
+      </div>
+      <style>{`
+        .founder-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.3rem; padding: 1.5rem; }
+        .founder-card > img { display: block; width: 104px; height: 104px; border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 50%; object-fit: cover; background: var(--bg-card); }
+        .founder-card h2 { margin: 0.35rem 0; font-size: 1.35rem; }
+        .founder-card p { margin-bottom: 0.9rem; font-size: 0.85rem; }
+        .founder-card .btn { font-size: 0.82rem; }
+        @media (max-width: 520px) { .founder-card { grid-template-columns: minmax(0, 1fr); } .founder-card > img { width: 86px; height: 86px; } }
+      `}</style>
+    </article>
+  );
+}
+
+==================== .\src\components\Hero.jsx ====================
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BRAND, BOOKING_URL, HOME_COPY } from '../data/portfolioData';
+import ContactCTA from './ContactCTA';
+
+export default function Hero() {
+  const voice = BRAND.voice === 'we' ? 'We' : 'I';
+  return (
+    <section className="hero-section">
+      <div className="container hero-content">
+        <div className="hero-copy">
+          <div className="status-badge"><span className="pulse-dot" />{BRAND.availability}</div>
+          <h1>{voice} build <span className="gradient-text">{HOME_COPY.heroHighlight}</span>{HOME_COPY.heroAfterHighlight}</h1>
+          <p>{HOME_COPY.heroSupporting}</p>
+          <div className="hero-actions">
+            <ContactCTA className="btn btn-primary" location="hero" label="Book a Free 15-Min Workflow Audit" />
+            <Link className="btn btn-secondary" to="/projects">{HOME_COPY.workCta} <ArrowRight size={18} /></Link>
+          </div>
+          {BOOKING_URL && <span className="hero-booking-note">Schedule a conversation that works for you.</span>}
+        </div>
+      </div>
+      <style>{`
+        .hero-section { position: relative; overflow: hidden; padding: clamp(4rem, 11vw, 8rem) 0 clamp(3.5rem, 8vw, 6rem); }
+        .hero-section::before { position: absolute; inset: -15% 10% auto; height: 480px; content: ''; pointer-events: none; background: radial-gradient(ellipse, rgba(0,240,255,.1), rgba(59,130,246,.045) 42%, transparent 70%); filter: blur(35px); }
+        .hero-content { position: relative; }
+        .hero-copy { max-width: 860px; }
+        .hero-copy h1 { margin: 1.15rem 0 1.25rem; font-size: clamp(2.55rem, 6.4vw, 5rem); line-height: 1.06; }
+        .hero-copy > p { max-width: 680px; color: #D1DCEB; font-size: clamp(1rem, 2vw, 1.2rem); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.7rem; }
+        .hero-booking-note { display: block; margin-top: 0.75rem; color: #A5B2C5; font-size: 0.75rem; }
+        @media (max-width: 480px) { .hero-actions .btn { flex: 1 1 100%; } }
+      `}</style>
+    </section>
+  );
+}
+
+==================== .\src\components\Navbar.jsx ====================
+import React, { useEffect, useState } from 'react';
+import { Cpu, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { BRAND } from '../data/portfolioData';
+import ContactCTA from './ContactCTA';
+
+const links = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/services', label: 'Services' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/about', label: 'About' }
+];
+
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const renderLinks = () => links.map(({ to, label, end }) => (
+    <NavLink
+      className={({ isActive }) => isActive ? 'active' : ''}
+      end={end}
+      key={to}
+      to={to}
+      onClick={() => setMobileMenuOpen(false)}
+    >
+      {label}
+    </NavLink>
+  ));
+
+  return (
+    <header className="site-header">
+      <div className="container site-header-inner">
+        <Link className="site-brand" to="/" aria-label={BRAND.name}>
+          <span className="site-brand-icon" aria-hidden="true"><Cpu size={21} /></span>
+          <span className="site-brand-copy">
+            <strong>{BRAND.name}</strong>
+            <small>{BRAND.tagline}</small>
+          </span>
+        </Link>
+
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {renderLinks()}
+          <ContactCTA className="btn btn-primary nav-cta" location="navigation" />
+        </nav>
+
+        <button
+          type="button"
+          className="mobile-toggle"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
+          {mobileMenuOpen ? <X size={23} /> : <Menu size={23} />}
+        </button>
+      </div>
+
+      {mobileMenuOpen && (
+        <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+          {renderLinks()}
+          <ContactCTA className="btn btn-primary" location="mobile-navigation" />
+        </nav>
+      )}
+
+      <style>{`
+        .site-header {
+          position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border-subtle);
+          background: rgba(7, 12, 22, 0.96); backdrop-filter: blur(16px);
+        }
+        .site-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 1rem; }
+        .site-brand { display: flex; min-width: 0; align-items: center; gap: 0.65rem; color: var(--text-main); text-decoration: none; }
+        .site-brand-icon {
+          display: grid; flex: 0 0 40px; place-items: center; width: 40px; height: 40px;
+          border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 10px;
+          background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(59, 130, 246, 0.2)); color: var(--accent-cyan);
+        }
+        .site-brand-copy { display: flex; min-width: 0; flex-direction: column; }
+        .site-brand-copy strong { font: 700 clamp(0.82rem, 2vw, 1rem) var(--font-heading); }
+        .site-brand-copy small { margin-top: 0.1rem; color: #A5B2C5; font: 0.62rem var(--font-mono); }
+        .desktop-nav { display: flex; align-items: center; gap: clamp(0.7rem, 1.4vw, 1.35rem); }
+        .desktop-nav > a:not(.btn), .mobile-nav > a:not(.btn) {
+          color: #D1DCEB; font: 0.84rem var(--font-body); text-decoration: none;
+        }
+        .desktop-nav > a.active, .desktop-nav > a:hover, .mobile-nav > a.active, .mobile-nav > a:hover { color: var(--accent-cyan); }
+        .nav-cta { padding: 0.6rem 0.85rem; font-size: 0.82rem; white-space: nowrap; }
+        .mobile-toggle { display: none; padding: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 8px; background: rgba(255,255,255,0.04); color: var(--text-main); }
+        .mobile-nav { display: none; }
+        @media (max-width: 820px) {
+          .desktop-nav { display: none; }
+          .mobile-toggle { display: flex; }
+          .mobile-nav {
+            position: absolute; top: 100%; right: 0; left: 0; display: flex; max-height: calc(100dvh - 74px);
+            flex-direction: column; gap: 0.35rem; overflow-y: auto; padding: 1rem max(1.25rem, calc((100vw - 1200px) / 2));
+            border-bottom: 1px solid var(--border-subtle); background: rgba(10, 16, 28, 0.99);
+          }
+          .mobile-nav > a:not(.btn) { padding: 0.8rem 0.35rem; font-size: 0.95rem; }
+        }
+      `}</style>
+    </header>
+  );
+}
+
+==================== .\src\components\ProjectCard.jsx ====================
+import React from 'react';
+import { Play } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { GithubIcon } from './BrandIcons';
+import { OWNER_INPUTS } from '../data/portfolioData';
+
+export default function ProjectCard({ project }) {
+  const summary = project.summary || project.description;
+  const showSolution = project.solution && project.solution !== summary;
+  const result = project.result || OWNER_INPUTS.projectResults[project.id] || '';
+
+  return (
+    <article className="project-card glass-card">
+      {project.thumbnail && (
+        <div className="project-card-image">
+          <img
+            src={project.thumbnail}
+            alt={`${project.title} project preview`}
+            width={project.imageWidth || 1200}
+            height={project.imageHeight || 675}
+            loading="lazy"
+          />
+          {project.demoData && <span className="demo-data-label">Demo data</span>}
+        </div>
+      )}
+      <div className="project-card-content">
+        <div className="project-card-tags">
+          <span className="project-card-category">{project.category}</span>
+          {(project.tags || []).filter((tag) => tag !== project.category).map((tag) => (
+            <span className="project-card-tag" key={tag}>{tag}</span>
+          ))}
+          {project.demoData && !project.thumbnail && <span className="demo-data-label">Demo data</span>}
+        </div>
+        <h3>{project.title}</h3>
+        <p className="project-card-summary">{summary}</p>
+        <div className="project-card-context">
+          {project.problem && <div><span className="context-label">Problem</span><p>{project.problem}</p></div>}
+          {showSolution && <div><span className="context-label">Solution</span><p>{project.solution}</p></div>}
+          {result && <div className="project-card-result"><span className="context-label">Result</span><p>{result}</p></div>}
+        </div>
+        {project.stack?.length > 0 && (
+          <p className="project-card-stack"><strong>Tech:</strong> {project.stack.join(' Â· ')}</p>
+        )}
+        <div className="project-card-actions">
+          {project.demoUrl && (
+            <a className="btn btn-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+              <Play size={15} fill="currentColor" /> Watch Demo
+            </a>
+          )}
+          {project.repoUrl ? (
+            <a className="btn btn-outline" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+              <GithubIcon size={16} /> GitHub
+            </a>
+          ) : (
+            <Link className="project-private-link" to={`/contact?subject=${encodeURIComponent('Code walkthrough request')}`}>
+              Private repo: walkthrough on request
+            </Link>
+          )}
+        </div>
+      </div>
+      <style>{`
+        .project-card { display: flex; height: 100%; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid rgba(148,163,184,.16); border-radius: 14px; background: rgba(13,23,39,.76); box-shadow: 0 18px 48px rgba(2,8,20,.24); }
+        .project-card-image { position: relative; flex: 0 0 auto; aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid var(--border-subtle); background: rgba(4,9,18,.9); }
+        .project-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .demo-data-label { z-index: 2; display: inline-flex; align-items: center; padding: .23rem .48rem; border: 1px solid rgba(203,213,225,.35); border-radius: 4px; background: rgba(8,15,27,.92); color: #E2E8F0; font: .62rem var(--font-mono); }
+        .project-card-image .demo-data-label { position: absolute; top: .65rem; left: .65rem; border-color: rgba(245,158,11,.4); color: #FCD34D; }
+        .project-card-content { display: flex; flex: 1; min-width: 0; flex-direction: column; padding: 1.25rem; }
+        .project-card-tags { display: flex; flex-wrap: wrap; gap: .38rem; margin-bottom: .75rem; }
+        .project-card-category, .project-card-tag { padding: .2rem .48rem; border: 1px solid rgba(0,240,255,.2); border-radius: 4px; background: rgba(0,240,255,.055); color: #B8F4F7; font: .64rem var(--font-mono); }
+        .project-card-tag { border-color: rgba(148,163,184,.2); background: rgba(148,163,184,.06); color: #CFD9E7; }
+        .project-card-content h3 { margin-bottom: .4rem; font-size: 1.3rem; overflow-wrap: anywhere; }
+        .project-card-summary { display: -webkit-box; min-height: 2.8em; margin-bottom: .9rem; overflow: hidden; color: #E0E8F2; font-size: .86rem; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .project-card-context { display: grid; gap: .75rem; }
+        .project-card-context > div { padding-left: .7rem; border-left: 2px solid rgba(0,240,255,.3); }
+        .project-card-context > div:last-child { border-left-color: rgba(16,185,129,.55); }
+        .context-label { display: block; margin-bottom: .2rem; color: #67E8F9; font: .64rem var(--font-mono); text-transform: uppercase; }
+        .project-card-context p { color: #C5D2E2; font-size: .78rem; line-height: 1.5; }
+        .project-card-stack { margin-top: .9rem; color: #C5D2E2; font: .68rem/1.6 var(--font-mono); }
+        .project-card-stack strong { color: #E0E8F2; }
+        .project-card-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; padding-top: 1.1rem; }
+        .project-card-actions .btn { flex: 1 1 140px; min-width: 0; min-height: 42px; padding: .6rem .5rem; font-size: .76rem; white-space: nowrap; }
+        .project-private-link { flex: 1 1 100%; color: #D1DCEB; font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
+        .project-private-link:hover { color: #A5F3FC; }
+        @media (max-width: 420px) { .project-card-content { padding: 1.05rem; } }
+      `}</style>
+    </article>
+  );
+}
+
+==================== .\src\components\Projects.jsx ====================
+import React, { useMemo, useState } from 'react';
+import { PROJECTS } from '../data/portfolioData';
+import ProjectCard from './ProjectCard';
+
+export default function Projects({ showHeader = true }) {
+  const [activeFilter, setActiveFilter] = useState('All');
+  const projects = PROJECTS;
+  const categories = useMemo(
+    () => ['All', ...new Set(projects.map((project) => project.category).filter(Boolean))],
+    [projects]
+  );
+  const filteredProjects = activeFilter === 'All'
+    ? projects
+    : projects.filter((project) => project.category === activeFilter);
+  const studioProjects = filteredProjects.filter((project) => project.tier === 'client-style');
+  const experiments = filteredProjects.filter((project) => project.tier === 'experiment');
+
+  return (
+    <section className={`projects-section${showHeader ? '' : ' embedded-projects-section'}`}>
+      <div className="container">
+        {showHeader && (
+          <header className="section-header">
+            <span className="section-tag">PROJECTS</span>
+            <h1>Projects</h1>
+            <p>AI systems, machine learning projects, and software work in the portfolio.</p>
+          </header>
+        )}
+        {categories.length > 1 && (
+          <div className="project-filters" aria-label="Filter projects by category">
+            {categories.map((category) => (
+              <button
+                type="button"
+                key={category}
+                onClick={() => setActiveFilter(category)}
+                className={`project-filter${activeFilter === category ? ' active' : ''}`}
+                aria-pressed={activeFilter === category}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {studioProjects.length > 0 && (
+          <div className="project-group">
+            <div className="project-card-grid">{studioProjects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+          </div>
+        )}
+        {experiments.length > 0 && (
+          <section className="project-group experiment-group">
+            <header className="section-header"><h2>More experiments and ML projects</h2></header>
+            <div className="project-card-grid">{experiments.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+          </section>
+        )}
+        {filteredProjects.length === 0 && <p className="no-projects">No projects in this category yet.</p>}
+      </div>
+      <style>{`
+        .projects-section { padding: var(--section-space) 0; }
+        .embedded-projects-section { padding-top: 0; }
+        .projects-page-header { margin-bottom: 1.25rem; }
+        .project-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+        .project-filter { padding: .48rem .8rem; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-glass); color: #D1DCEB; font: .75rem var(--font-body); cursor: pointer; }
+        .project-filter:hover, .project-filter.active { color: #A5F3FC; border-color: rgba(0,240,255,.5); background: rgba(0,240,255,.09); }
+        .project-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 1.15rem; }
+        .experiment-group { margin-top: var(--section-space); }
+        .experiment-group .section-header { margin-bottom: 1.2rem; }
+        .experiment-group .section-header h2 { font-size: clamp(1.35rem,3vw,2rem); }
+        .no-projects { padding: 1.5rem; border: 1px solid var(--border-subtle); border-radius: 12px; }
+        @media (max-width: 760px) { .project-card-grid { grid-template-columns: minmax(0,1fr); } }
+      `}</style>
+    </section>
+  );
+}
+
+==================== .\src\components\ServiceCard.jsx ====================
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+export default function ServiceCard({ service }) {
+  return (
+    <article className="service-card glass-card">
+      <span className="section-tag">SERVICE</span>
+      <h3>{service.title}</h3>
+      <p>{service.outcome || service.summary}</p>
+      <Link to={`/services#${service.id}`} aria-label={`Learn about ${service.title}`}>
+        See How It Works <ArrowRight size={16} />
+      </Link>
+      <style>{`
+        .service-card { display: flex; min-width: 0; height: 100%; flex-direction: column; padding: 1.35rem; }
+        .service-card .section-tag { font-size: .64rem; }
+        .service-card h3 { margin: .25rem 0 .55rem; font-size: 1.13rem; }
+        .service-card p { flex: 1; color: #D1DCEB; font-size: .86rem; }
+        .service-card a { display: inline-flex; align-items: center; gap: .35rem; align-self: flex-start; margin-top: 1rem; color: #A5F3FC; font-size: .8rem; text-decoration: none; }
+      `}</style>
+    </article>
+  );
+}
+
+==================== .\src\components\TrustStrip.jsx ====================
+import React from 'react';
+import { getProjectStats } from '../data/portfolioData';
+
+export default function TrustStrip() {
+  const stats = getProjectStats();
+  if (stats.length < 3) return null;
+
+  return (
+    <section className="trust-strip" aria-label="Portfolio facts">
+      <div className="container trust-strip-inner">
+        {stats.map((item) => (
+          <div className="trust-stat" key={item.label}>
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+      <style>{`
+        .trust-strip { border-block: 1px solid rgba(0,240,255,.14); background: linear-gradient(90deg, rgba(0,240,255,.035), rgba(59,130,246,.055), rgba(0,240,255,.035)); }
+        .trust-strip-inner { display: flex; justify-content: center; padding-block: 1.15rem; }
+        .trust-stat { display: flex; align-items: baseline; gap: 0.6rem; }
+        .trust-stat strong { color: #67E8F9; font: 600 1.1rem var(--font-mono); }
+        .trust-stat span { color: #D1DCEB; font-size: 0.82rem; }
+      `}</style>
+    </section>
+  );
+}
+
+==================== .\src\data\portfolioData.js ====================
+/**
+ * Content models are documented here with JSDoc so the JavaScript app and
+ * editor can validate the shared data shape without a separate build step.
+ *
+ * @typedef {Object} ProjectData
+ * @property {string} id
+ * @property {string} title
+ * @property {boolean} featured
+ * @property {'client-style' | 'experiment'} tier
+ * @property {'Agentic AI' | 'RAG' | 'LLM Fine-Tuning' | 'Machine Learning' | 'Deep Learning'} category
+ * @property {string} description
+ * @property {string} summary
+ * @property {string} [problem]
+ * @property {string} [solution]
+ * @property {string} [result]
+ * @property {string} [thumbnail]
+ * @property {number} [imageWidth]
+ * @property {number} [imageHeight]
+ * @property {string} [demoUrl]
+ * @property {string} [repoUrl]
+ * @property {string[]} stack
+ * @property {boolean} [demoData]
+ */
+
+/**
+ * @typedef {Object} BrandConfig
+ * @property {string} name
+ * @property {string} tagline
+ * @property {'we' | 'I'} voice
+ * @property {string} availability
+ * @property {string} contactEmail
+ * @property {string} whatsappUrl
+ * @property {string} linkedin
+ * @property {string} github
+ * @property {string} location
+ * @property {string} timezone
+ * @property {string[]} aboutStory
+ */
+
+/** @type {BrandConfig} */
+export const BRAND = {
+  name: "MFK AI Solutions",
+  tagline: "AI Automation & Software Agency",
+  voice: "we",
+  availability: "Accepting new projects",
+  contactEmail: "mfkaisolutions@gmail.com",
+  whatsappUrl: "https://wa.me/923269709369?text=Hi%20Fayaz%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20discuss%20a%20project.",
+  linkedin: "https://linkedin.com/in/mfayazkhan-ai",
+  github: "https://github.com/mfayazkhan50-AI",
+  location: "Islamabad, Pakistan",
+  timezone: "PKT (UTC+5)",
+  aboutStory: [
+    "MFK AI Solutions partners with businesses across industries to improve customer experiences and streamline operations.",
+    "From AI assistants and custom agents to backends and APIs, solutions are designed around real workflows.",
+    "Projects begin with understanding the process and constraints, then validating a focused implementation."
+  ]
+};
+
+export const BOOKING_URL = import.meta.env.VITE_BOOKING_URL || "";
+export const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || "";
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://mfkaisolutions.vercel.app").replace(/\/$/, "");
+export const SEO_PAGES = {
+  home: {
+    title: "MFK AI Solutions | AI Agents, RAG & Software Development",
+    description: "MFK AI Solutions builds production-ready AI systems and full-stack software for businesses across industries."
+  },
+  services: {
+    title: "AI Automation Services | MFK AI Solutions",
+    description: "Explore custom AI agents, RAG document search, and backend and API development for businesses of all sizes."
+  },
+  projects: {
+    title: "Projects | MFK AI Solutions",
+    description: "Explore AI agent, RAG, language model, machine learning, and software projects in the portfolio."
+  },
+  about: {
+    title: "About | MFK AI Solutions",
+    description: "Learn about MFK AI Solutions, its approach to AI automation and software, and its founder."
+  },
+  contact: {
+    title: "Contact | MFK AI Solutions",
+    description: "Contact MFK AI Solutions about an AI automation or software project."
+  },
+  founder: {
+    title: "Muhammad Fayaz Khan | Founder, MFK AI Solutions",
+    description: "Founder and lead AI engineer at MFK AI Solutions. View skills, projects, credentials, and contact details."
+  },
+  notFound: {
+    title: "Page Not Found | MFK AI Solutions",
+    description: "The requested page could not be found."
+  }
+};
+
+/**
+ * @typedef {Object} ProfileConfig
+ * @property {string} name
+ * @property {string} title
+ * @property {string} intro
+ * @property {string[]} bio
+ * @property {string} email
+ * @property {string} linkedin
+ * @property {string} github
+ * @property {string} location
+ * @property {string} timezone
+ * @property {string} photo
+ */
+
+/** @type {ProfileConfig} */
+export const PROFILE = {
+  name: "Muhammad Fayaz Khan",
+  title: "Founder & Lead AI Engineer, MFK AI Solutions",
+  intro: "I build AI systems, retrieval-augmented generation applications, and full-stack software around practical business needs.",
+  bio: [
+    "I'm Muhammad Fayaz Khan, founder of MFK AI Solutions in Islamabad, Pakistan. I build AI agents, RAG document assistants, and custom software with Python, FastAPI, LangChain, and LangGraph. My work also includes machine learning and language-model fine-tuning, such as UrduGPT. I completed FortyGuard Hackathon '26."
+  ],
+  email: BRAND.contactEmail,
+  linkedin: BRAND.linkedin,
+  github: BRAND.github,
+  location: BRAND.location,
+  timezone: BRAND.timezone,
+  photo: "/images/fayaz-profile-cutout.webp"
+};
+
+export const HOME_COPY = {
+  heroHighlight: "AI agents",
+  heroAfterHighlight: " and software that automate repetitive business work.",
+  heroSupporting: "Stop losing customers to missed calls or slow manual workflows. MFK AI Solutions builds production-ready AI systems for modern businesses of all sizesâ€”from 24/7 AI Receptionists to custom RAG Assistants and Backend APIs.",
+  workCta: "See Our Work",
+  aboutPitch: "Specializing in high-performance AI architectures, enterprise RAG systems, and autonomous multi-agent workflows. We build complete, full-stack software solutionsâ€”from custom backends to interactive Web UIs for businesses across all industries.",
+  servicesTitle: "AI and software solutions for every industry",
+  servicesDescription: "Build better customer experiences, streamline operations, and scale your software with services designed around your business.",
+  whyEyebrow: BRAND.voice === "we" ? "WHY WORK WITH US" : "WHY WORK WITH ME",
+  whyTitle: BRAND.voice === "we" ? "Why work with us" : "Why work with me",
+  processEyebrow: BRAND.voice === "we" ? "HOW WE WORK" : "HOW I WORK",
+  processTitle: "A clear path from idea to implementation",
+  founderTitle: "Meet the Founder",
+  founderDescription: PROFILE.intro,
+  finalTitle: "Have a workflow worth improving?",
+  finalDescription: "Share what takes time, and consider a practical next step."
+};
+
+/** @type {Array<{
+ * id: string, title: string, outcome: string, audience: string,
+ * deliverables: string[], technology: string[],
+ * startingPrice: string, faqs: Array<{question: string, answer: string}>
+ * }>} */
+export const SERVICES = [
+  {
+    id: "custom-ai-agents",
+    title: "Custom AI Agents",
+    outcome: "Automate customer-facing and internal workflows with purpose-built AI agents.",
+    audience: "Sales, support, and operations teams looking to reduce manual work.",
+    deliverables: ["Workflow discovery and scope", "Custom agent with bounded tools", "Testing and handoff documentation"],
+    technology: ["LangGraph", "Playwright", "FastAPI"],
+    startingPrice: "",
+    faqs: [
+      { question: "Can an agent take actions in my tools?", answer: "Actions and permissions are scoped explicitly, with human review where the workflow calls for it." },
+      { question: "How is reliability tested?", answer: "The workflow can be tested against agreed scenarios and failure cases before handoff." }
+    ]
+  },
+  {
+    id: "rag-document-search",
+    title: "RAG Document Search",
+    outcome: "Make trusted answers easy to find across your organization's documents.",
+    audience: "Teams building internal knowledge bases from policies, manuals, and business documents.",
+    deliverables: ["Document ingestion workflow", "Search and answer experience", "Source citations and evaluation plan"],
+    technology: ["FastAPI", "ChromaDB", "RAGAS"],
+    startingPrice: "",
+    faqs: [
+      { question: "Can answers include citations?", answer: "Yes. Source references can be included so users can review relevant material." },
+      { question: "Where is my data stored?", answer: "Storage and deployment options depend on the documents and hosting requirements." }
+    ]
+  },
+  {
+    id: "backend-api-development",
+    title: "Backend & API Development",
+    outcome: "Build the reliable software infrastructure your products and workflows need to scale.",
+    audience: "Businesses that need scalable backends, integrations, and APIs to support their software.",
+    deliverables: ["Requirements and architecture", "Scalable backend and API implementation", "Testing and operating documentation"],
+    technology: ["React", "FastAPI", "Python"],
+    startingPrice: "",
+    faqs: [
+      { question: "Can an existing system be integrated?", answer: "Available integrations and access methods are assessed before proposing an implementation." },
+      { question: "Can I start with a prototype?", answer: "A focused prototype can help validate the approach before deciding on a larger build." }
+    ]
+  }
+];
+
+export const PROCESS_STEPS = [
+  { title: "Discovery", description: "Understand the workflow, constraints, and desired outcome." },
+  { title: "Prototype", description: "Validate the core experience with a focused implementation." },
+  { title: "Deploy", description: "Prepare the agreed solution for its target environment." },
+  { title: "Support", description: "Review operation and agree any next improvements." }
+];
+
+export const WHY_WORK_WITH_US = [
+  { title: "Evaluation built into RAG work", description: "BizBrain includes evaluation with the RAGAS framework." },
+  { title: "Automation centered on defined workflows", description: "CompetiTrack checks competitor product pages for price and stock changes before surfacing alerts." },
+  { title: "A project with a visible workflow", description: "ClinicFlow demonstrates appointment requests, answers, and a dashboard for clinic workflows." }
+];
+
+/** @type {{
+ * founderBio: string[],
+ * experience: Array<{id: string, title: string, organization?: string, period?: string, description?: string}>,
+ * projectResults: Record<string, string>,
+ * additionalProof: Array<{title: string, projects: ProjectData[]}>,
+ * projectContentAutomation: {title: string}
+ * }} */
+export const OWNER_INPUTS = {
+  founderBio: [],
+  experience: [],
+  projectResults: {},
+  additionalProof: [],
+  projectContentAutomation: {
+    title: "TODO_OWNER: project title, scope, summary, technologies, and public links"
+  }
+};
+
+export const EXPERIENCE = [];
+/** @type {ProjectData[]} */
+export const PROJECTS = [
+  {
+    id: "clinicflow-ai",
+    title: "ClinicFlow AI",
+    featured: true,
+    tier: "client-style",
+    thumbnail: "/images/clinicflow-dashboard.svg",
+    imageWidth: 1200,
+    imageHeight: 675,
+    category: "Agentic AI",
+    tags: ["Business Automation", "AI Agent", "RAG"],
+    stack: ["FastAPI", "LangGraph", "ChromaDB", "Hybrid Search", "Groq LLM", "SQLite"],
+    summary: "Appointment and FAQ automation system for clinics.",
+    description: "An AI receptionist concept for appointment requests and common clinic questions.",
+    problem: "Clinics can miss potential patients when calls arrive after hours.",
+    solution: "An AI receptionist system that handles appointment requests and common questions.",
+    demoUrl: "https://www.youtube.com/watch?v=3Hel8uL5V04"
+  },
+  {
+    id: "competitrack-ai",
+    title: "CompetiTrack AI",
+    featured: true,
+    tier: "client-style",
+    thumbnail: "/images/competitrack-terminal.webp",
+    imageWidth: 1408,
+    imageHeight: 768,
+    category: "Agentic AI",
+    tags: ["E-Commerce", "Business Automation", "AI Agent"],
+    stack: ["LangGraph", "Playwright", "FastAPI", "Streamlit", "Groq"],
+    summary: "Agent that flags competitor price and stock changes.",
+    description: "A competitor-monitoring agent concept that checks product prices and stock and surfaces changes.",
+    problem: "Manual competitor tracking takes repeated effort.",
+    solution: "An agent checks competitor product pages and reports detected price or stock changes.",
+    demoUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7488268158206627841/",
+    repoUrl: "https://github.com/mfayazkhan50-AI/competitrack-ai"
+  },
+  {
+    id: "bizbrain",
+    title: "BizBrain",
+    featured: true,
+    tier: "client-style",
+    thumbnail: "/images/bizbrain-chat.webp",
+    imageWidth: 1408,
+    imageHeight: 768,
+    category: "RAG",
+    tags: ["Business Automation", "Document Assistant"],
+    stack: ["FastAPI", "ChromaDB", "RAGAS", "BM25", "LangChain", "Pydantic", "Chainlit", "Docker"],
+    summary: "Hybrid document search with cited responses.",
+    description: "A hybrid document-search assistant concept with source citations.",
+    problem: "Finding specific information across long business documents can take time.",
+    solution: "Hybrid document search provides responses with source citations.",
+    demoUrl: "https://youtu.be/3Hel8uL5V04",
+    repoUrl: "https://github.com/mfayazkhan50-AI/BizBrain"
+  },
+  {
+    id: "urdugpt",
+    title: "UrduGPT",
+    featured: false,
+    tier: "client-style",
+    category: "LLM Fine-Tuning",
+    stack: ["Transformers", "PyTorch", "LoRA", "TRL", "DPO"],
+    summary: "Urdu instruction-following model fine-tuned with SFT and DPO.",
+    description: "An Urdu language model fine-tuned for instruction following and preference alignment.",
+    solution: "Supervised fine-tuning and DPO preference alignment using LoRA.",
+    repoUrl: "https://github.com/mfayazkhan50-AI/UrduGPT"
+  },
+  {
+    id: "rossmann-sales-predictor",
+    title: "Rossmann Sales Predictor",
+    featured: false,
+    tier: "experiment",
+    category: "Machine Learning",
+    stack: ["Python", "Scikit-Learn", "Random Forest", "Feature Engineering"],
+    summary: "Retail sales forecasts using temporal features and promotion analysis.",
+    description: "A retail sales forecasting project using temporal features and promotion analysis.",
+    solution: "Store sales forecasting to support inventory decisions.",
+    repoUrl: "https://github.com/mfayazkhan50-AI/rossmann-sales-predictor"
+  },
+  {
+    id: "churn-predictor",
+    title: "Churn Predictor",
+    featured: false,
+    tier: "experiment",
+    category: "Machine Learning",
+    stack: ["Python", "Scikit-Learn", "FastAPI"],
+    summary: "Customer churn classification with a web prediction interface.",
+    description: "A customer churn classification project with predictions available through a web interface.",
+    solution: "A classification pipeline served through a FastAPI prediction endpoint.",
+    repoUrl: "https://github.com/mfayazkhan50-AI/churn-predictor"
+  },
+  {
+    id: "diabetes-risk-analyzer",
+    title: "Diabetes Risk Analyzer",
+    featured: false,
+    tier: "experiment",
+    category: "Machine Learning",
+    stack: ["Python", "Scikit-Learn", "Streamlit"],
+    summary: "Informational diabetes risk indicator explorer; not a diagnosis.",
+    description: "An informational app for exploring diabetes risk indicators from health metrics; it is not a medical diagnosis.",
+    solution: "A health-indicator risk assessment model with an interactive Streamlit interface.",
+    repoUrl: "https://github.com/mfayazkhan50-AI/diabetes-risk-analyzer"
+  },
+  {
+    id: "house-price-prediction",
+    title: "House Price Prediction",
+    featured: false,
+    tier: "experiment",
+    category: "Machine Learning",
+    stack: ["Python", "Regression", "Scikit-Learn", "Streamlit"],
+    summary: "Interactive house-price estimates using regression models.",
+    description: "An interactive house-price prediction project for early property comparisons.",
+    solution: "A comparison of regression algorithms with an interactive interface.",
+    repoUrl: "https://github.com/mfayazkhan50-AI/house-price-prediction"
+  },
+  {
+    id: "cat-vs-dog-cnn",
+    title: "Cat vs Dog CNN Classifier",
+    featured: false,
+    tier: "experiment",
+    category: "Deep Learning",
+    stack: ["PyTorch/TensorFlow", "CNN", "Streamlit"],
+    summary: "Classify uploaded cat and dog photos with a CNN interface.",
+    description: "An image-classification app that sorts uploaded pet photos into cat and dog categories.",
+    solution: "A convolutional neural network served through an interactive image upload interface.",
+    repoUrl: "https://github.com/mfayazkhan50-AI/cat-vs-dog-cnn"
+  }
+];
+
+export const CONTACT_OPTIONS = {
+  projectTypes: ["AI Receptionist", "RAG Assistant", "Custom Agent", "Automation", "Other"],
+  budgets: ["<$500", "$500-$1.5k", "$1.5k-$5k", "$5k+", "Not sure"],
+  timelines: ["As soon as possible", "Within 1 month", "Within 1-3 months", "Flexible"]
+};
+
+export function getHomeProofItems() {
+  return [
+    { title: "AI agent workflows", projects: PROJECTS.filter((project) => project.category === "Agentic AI") },
+    { title: "RAG document assistants", projects: PROJECTS.filter((project) => project.category === "RAG") },
+    { title: "Language model fine-tuning", projects: PROJECTS.filter((project) => project.category === "LLM Fine-Tuning") }
+  ].filter((item) => item.projects.length > 0);
+}
+
+export function getProjectStats() {
+  return PROJECTS.length > 0 ? [{ label: "projects in the portfolio", value: PROJECTS.length }] : [];
+}
+
+==================== .\src\pages\SitePages.jsx ====================
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import About from '../components/About';
+import ContactCTA from '../components/ContactCTA';
+import FounderCard from '../components/FounderCard';
+import Hero from '../components/Hero';
+import ProjectCard from '../components/ProjectCard';
+import Projects from '../components/Projects';
+import ServiceCard from '../components/ServiceCard';
+import TrustStrip from '../components/TrustStrip';
+import {
+  BRAND,
+  EXPERIENCE,
+  HOME_COPY,
+  OWNER_INPUTS,
+  PROCESS_STEPS,
+  PROJECTS,
+  PROFILE,
+  SERVICES,
+  WHY_WORK_WITH_US
+} from '../data/portfolioData';
+
+function SectionHeader({ eyebrow, title, description }) {
+  return (
+    <header className="section-header">
+      {eyebrow && <span className="section-tag">{eyebrow}</span>}
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </header>
+  );
+}
+
+export function HomePage() {
+  const featuredProjects = PROJECTS.filter((project) => project.featured);
+  return (
+    <main>
+      <Hero />
+      <TrustStrip />
+
+      <section className="home-section container">
+        <SectionHeader eyebrow="SERVICES" title={HOME_COPY.servicesTitle} description={HOME_COPY.servicesDescription} />
+        <div className="service-grid">
+          {SERVICES.map((service) => <ServiceCard key={service.id} service={service} />)}
+        </div>
+        <div className="section-link-row"><Link className="btn btn-secondary" to="/services">All services <ArrowRight size={16} /></Link></div>
+      </section>
+
+      {featuredProjects.length > 0 && (
+        <section className="home-section container">
+          <SectionHeader eyebrow="FEATURED PROJECTS" title="Selected work" />
+          <div className="case-study-grid">
+            {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          </div>
+          <div className="section-link-row"><Link className="btn btn-secondary" to="/projects">All projects <ArrowRight size={16} /></Link></div>
+        </section>
+      )}
+
+      {WHY_WORK_WITH_US.length > 0 && (
+        <section className="home-section container">
+          <SectionHeader eyebrow={HOME_COPY.whyEyebrow} title={HOME_COPY.whyTitle} />
+          <div className="why-grid">
+            {WHY_WORK_WITH_US.map((item) => (
+              <article className="why-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="home-section container">
+        <SectionHeader eyebrow={HOME_COPY.processEyebrow} title={HOME_COPY.processTitle} />
+        <div className="process-grid">
+          {PROCESS_STEPS.map((step, index) => (
+            <article className="process-step" key={step.title}>
+              <span>0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-section container"><FounderCard /></section>
+
+      <section className="final-cta container">
+        <div><span className="section-tag">NEXT STEP</span><h2>{HOME_COPY.finalTitle}</h2><p>{HOME_COPY.finalDescription}</p></div>
+        <ContactCTA location="home-final" label="Book a Free 15-Min Workflow Audit" />
+      </section>
+
+      <style>{`
+        .home-section { padding-top: var(--section-space); padding-bottom: var(--section-space); }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 1rem; }
+        .case-study-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); align-items: stretch; gap: 1.25rem; }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: .9rem; }
+        .why-card { padding: 1.2rem; border: 1px solid var(--border-subtle); border-radius: 12px; background: rgba(13,23,39,.58); }
+        .why-card h3 { margin-bottom: .45rem; color: #E8F0FA; font-size: 1rem; }
+        .why-card p { color: #C5D2E2; font-size: .84rem; }
+        .process-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; }
+        .process-step { padding: 1.15rem; border: 1px solid var(--border-subtle); border-radius: 12px; background: rgba(13,23,39,.55); }
+        .process-step > span { color: var(--accent-cyan); font: .72rem var(--font-mono); }
+        .process-step h3 { margin: .5rem 0; font-size: 1rem; }
+        .process-step p { color: #C5D2E2; font-size: .82rem; }
+        .section-link-row { display: flex; justify-content: center; margin-top: 1rem; }
+        .final-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: var(--section-space); padding: clamp(1.25rem,4vw,2rem); border: 1px solid rgba(0,240,255,.22); border-radius: 16px; background: linear-gradient(120deg,rgba(0,240,255,.08),rgba(59,130,246,.08)); }
+        .final-cta h2 { margin: .4rem 0; font-size: clamp(1.35rem,3vw,2rem); }
+        .final-cta p { color: #D1DCEB; font-size: .88rem; }
+        @media (max-width: 760px) { .process-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .final-cta { align-items: flex-start; flex-direction: column; } }
+        @media (max-width: 420px) { .process-grid { grid-template-columns: 1fr; } .final-cta .btn { width: 100%; } }
+      `}</style>
+    </main>
+  );
+}
+
+export function ServicesPage() {
+  return (
+    <main className="container site-page">
+      <header className="section-header">
+        <span className="section-tag">SERVICES</span>
+        <h1>AI automation and software services</h1>
+        <p>Explore a focused way to improve recurring work or make business information easier to use.</p>
+      </header>
+      <div className="services-list">
+        {SERVICES.map((service) => (
+          <section className="service-detail" id={service.id} key={service.id}>
+            <div className="service-detail-copy">
+              <span className="section-tag">SERVICE</span>
+              <h2>{service.outcome}</h2>
+              <h3>Who it&apos;s for</h3><p>{service.audience}</p>
+              <h3>What you get</h3>
+              <ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+              {service.startingPrice && <p className="service-price">Starting from {service.startingPrice}</p>}
+              <p className="service-tech">Tech used: {service.technology.join(' Â· ')}</p>
+              <ContactCTA className="btn btn-primary" location={`service-${service.id}`} />
+            </div>
+            <div className="service-faq">
+              <h3>Frequently asked</h3>
+              {service.faqs.map((faq) => (
+                <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <section className="services-process">
+        <SectionHeader eyebrow={HOME_COPY.processEyebrow} title="Start with the workflow, not the tools." />
+        <div className="process-grid">
+          {PROCESS_STEPS.map((step, index) => <article className="process-step" key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}
+        </div>
+      </section>
+      <style>{`
+        .site-page { padding-top: var(--section-space); padding-bottom: var(--section-space); }
+        .services-list { display: grid; gap: 1.2rem; }
+        .service-detail { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(250px,.85fr); gap: 1.5rem; padding: clamp(1.1rem,3vw,1.7rem); border: 1px solid var(--border-subtle); border-radius: 14px; background: rgba(13,23,39,.62); scroll-margin-top: 100px; }
+        .service-detail-copy h2 { margin: .35rem 0 .9rem; font-size: clamp(1.25rem,2.4vw,1.8rem); }
+        .service-detail-copy h3, .service-faq h3 { margin: 1rem 0 .4rem; font-size: .92rem; }
+        .service-detail-copy p, .service-detail-copy li { color: #D1DCEB; font-size: .84rem; }
+        .service-detail-copy ul { display: grid; gap: .35rem; padding-left: 1.2rem; }
+        .service-price { margin-top: .9rem; font-weight: 600; }
+        .service-tech { margin: 1rem 0; color: #A5B2C5 !important; font: .7rem var(--font-mono); }
+        .service-faq details { padding: .8rem 0; border-top: 1px solid var(--border-subtle); }
+        .service-faq summary { color: #F1F5F9; font-size: .84rem; cursor: pointer; }
+        .service-faq p { margin-top: .55rem; font-size: .8rem; }
+        .services-process { margin-top: var(--section-space); }
+        .process-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; }
+        .process-step { padding: 1.15rem; border: 1px solid var(--border-subtle); border-radius: 12px; background: rgba(13,23,39,.55); }
+        .process-step > span { color: var(--accent-cyan); font: .72rem var(--font-mono); }
+        .process-step h3 { margin: .5rem 0; font-size: 1rem; }
+        .process-step p { color: #C5D2E2; font-size: .82rem; }
+        @media (max-width: 760px) { .service-detail { grid-template-columns: 1fr; } .process-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+        @media (max-width: 420px) { .process-grid { grid-template-columns: 1fr; } }
+      `}</style>
+    </main>
+  );
+}
+
+export function AboutStoryPage() {
+  return <About />;
+}
+
+export function WorkPage() {
+  return (
+    <main className="site-page">
+      <div className="container">
+        <header className="section-header projects-page-header"><span className="section-tag">PROJECTS</span><h1>Projects</h1><p>AI systems, machine learning projects, and software work in the portfolio.</p></header>
+      </div>
+      <Projects showHeader={false} />
+    </main>
+  );
+}
+
+export function FounderPage() {
+  const experience = [...EXPERIENCE, ...OWNER_INPUTS.experience];
+  const bio = [...PROFILE.bio, ...OWNER_INPUTS.founderBio];
+
+  return (
+    <main className="container site-page founder-page">
+      <p className="founder-back"><Link to="/">â† Back to MFK AI Solutions</Link></p>
+      <header className="founder-header">
+        <img src={PROFILE.photo} alt={PROFILE.name} width="1024" height="1024" />
+        <div>
+          <span className="section-tag">FOUNDER PROFILE</span>
+          <h1>{PROFILE.name}</h1>
+          <p>{PROFILE.title}</p>
+          <p className="founder-location">{PROFILE.location} Â· {PROFILE.timezone}</p>
+        </div>
+      </header>
+
+      {bio.length > 0 && (
+        <section className="founder-section"><h2>Profile</h2>{bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
+      )}
+
+      {experience.length > 0 && (
+        <section className="founder-section"><h2>Experience</h2>{experience.map((item) => <article className="founder-entry" key={item.id}><h3>{item.title}</h3><p>{[item.organization, item.period].filter(Boolean).join(' Â· ')}</p><p>{item.description}</p></article>)}</section>
+      )}
+
+      <section className="founder-section founder-contact">
+        <h2>Contact</h2>
+        <a className="btn btn-primary" href={`mailto:${PROFILE.email}`}>Email</a>
+        <a className="btn btn-secondary" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a className="btn btn-secondary" href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a className="btn btn-secondary" href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </section>
+      <style>{`
+        .founder-page { max-width: 1000px; }
+        .founder-back { margin-bottom: 1.4rem; font-size: .82rem; }
+        .founder-header { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); }
+        .founder-header img { width: 148px; height: 148px; border: 2px solid rgba(103,232,249,.4); border-radius: 50%; object-fit: cover; }
+        .founder-header h1 { margin: .3rem 0; font-size: clamp(1.8rem,4vw,2.7rem); }
+        .founder-header p { color: #D1DCEB; font-size: .9rem; }
+        .founder-header .founder-location { margin-top: .35rem; color: #A5B2C5; font-size: .78rem; }
+        .founder-section { margin-top: 1.8rem; }
+        .founder-section > h2 { margin-bottom: .8rem; font-size: 1.2rem; }
+        .founder-section > p { color: #D1DCEB; font-size: .88rem; }
+        .founder-entry { padding: .9rem; border: 1px solid var(--border-subtle); border-radius: 9px; background: rgba(13,23,39,.55); }
+        .founder-entry h3 { margin-bottom: .35rem; font-size: .9rem; }
+        .founder-entry p { color: #D1DCEB; font-size: .77rem; }
+        .founder-contact { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+        .founder-contact h2 { flex: 1 0 100%; }
+        @media (max-width: 520px) { .founder-header { grid-template-columns: 1fr; } .founder-header img { width: 110px; height: 110px; } .founder-contact .btn { flex: 1 1 100%; } }
+        @media print {
+          body { color: #111; background: #fff; }
+          .founder-page { max-width: none; padding: 0; color: #111; }
+          .founder-page .section-tag, .founder-page p, .founder-page h1, .founder-page h2, .founder-page h3, .founder-page a { color: #111 !important; }
+          .site-header, .site-footer, .founder-back { display: none; }
+          .founder-entry { break-inside: avoid; border-color: #bbb; background: #fff; }
+        }
+      `}</style>
+    </main>
+  );
+}
+
+export function NotFoundPage() {
+  return <main className="container site-page"><span className="section-tag">404</span><h1>Page not found</h1><p>This page may have moved or the link may be incorrect.</p><Link className="btn btn-primary" to="/">Return home</Link></main>;
+}
+
+==================== .\src\styles\global.css ====================
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-dark: #0B1220;
+  --bg-card: rgba(15, 25, 42, 0.78);
+  --bg-card-hover: rgba(20, 33, 54, 0.92);
+  --bg-glass: rgba(17, 29, 48, 0.72);
+  --border-subtle: rgba(176, 195, 220, 0.11);
+  --border-glow: rgba(0, 240, 255, 0.35);
+  
+  --accent-cyan: #00F0FF;
+  --accent-blue: #3B82F6;
+  --accent-emerald: #10B981;
+  --accent-purple: #8B5CF6;
+  
+  --text-main: #F1F5F9;
+  --text-muted: #A5B2C5;
+  --text-dim: #8190A6;
+  
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-glow: 0 0 25px rgba(0, 240, 255, 0.18);
+  --shadow-card: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+  --section-space: clamp(2rem, 4vw, 3rem);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  background: 
+    radial-gradient(ellipse at 12% 8%, rgba(26, 93, 150, 0.14) 0%, transparent 42%),
+    radial-gradient(ellipse at 88% 55%, rgba(37, 74, 140, 0.12) 0%, transparent 48%),
+    radial-gradient(ellipse at 48% 100%, rgba(20, 52, 86, 0.12) 0%, transparent 50%),
+    var(--bg-dark);
+  background-attachment: fixed;
+}
+
+.site-layout {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.site-layout > main {
+  flex: 1 0 auto;
+}
+
+/* Keep the ambient background understated and free of editor-like grid lines. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.035), transparent 58%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+p {
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+a:not(.btn),
+a:not(.btn):visited {
+  color: #67E8F9;
+}
+
+a:not(.btn):hover {
+  color: #A5F3FC;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #00F0FF 50%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-alt {
+  background: linear-gradient(135deg, #00F0FF 0%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.9) 0%, rgba(59, 130, 246, 0.9) 100%);
+  color: #07090E;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.25);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.45);
+  background: linear-gradient(135deg, #00F0FF 0%, #3B82F6 100%);
+}
+
+.btn-secondary {
+  background: var(--bg-glass);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #93C5FD;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.06);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--accent-emerald);
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-emerald);
+  box-shadow: 0 0 10px var(--accent-emerald);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 14px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 16px 42px rgba(2, 8, 20, 0.2);
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 15px 35px -10px rgba(0, 240, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Section Header */
+.section-header {
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  text-align: left;
+}
+
+.section-tag {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #67E8F9;
+  font: 600 0.72rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-header h2 {
+  font-size: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-header p {
+  font-size: 1.05rem;
+  max-width: 650px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #737373;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+}
+
+section[id],
+.site-page {
+  scroll-margin-top: 100px;
+}
+
+img,
+iframe,
+video {
+  max-width: 100%;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
